@@ -288,9 +288,14 @@ body::before {
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--accent-2);
   margin-bottom: 6px;
   text-align: center;
+  background: rgba(34, 211, 238, 0.08);
+  border: none;
+  border-radius: 0;
+  padding: 5px 10px;
+  width: 100%;
 }
 
 .tip-text {
@@ -298,7 +303,7 @@ body::before {
   line-height: 1.5;
   color: var(--text-secondary);
   text-align: center;
-  min-height: 2.1em;
+  min-height: 3.15em;
   transition: opacity 0.4s ease;
 }
 
@@ -321,8 +326,12 @@ body::before {
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--accent-2);
   margin-bottom: 6px;
+  background: rgba(34, 211, 238, 0.08);
+  border-radius: 0;
+  padding: 5px 10px;
+  width: 100%;
 }
 
 .moves-list {
@@ -434,8 +443,8 @@ body::before {
 
 .mascot {
   position: relative;
-  width: 140px;
-  height: 195px;
+  width: 120px;
+  height: 168px;
 }
 
 .mascot-svg {
@@ -651,7 +660,7 @@ body::before {
   padding: 8px 14px;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: transparent;
   text-align: center;
   width: 100%;
   min-height: 36px;
@@ -667,6 +676,7 @@ body::before {
   background: rgba(30, 33, 45, 0.9);
   backdrop-filter: blur(10px);
   border-color: rgba(139, 92, 246, 0.3);
+  color: var(--text-secondary);
 }
 
 .mascot-speech::before {
@@ -679,7 +689,12 @@ body::before {
   height: 0;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-bottom: 6px solid rgba(30, 33, 45, 0.9);
+  border-bottom: 6px solid transparent;
+  transition: border-bottom-color 0.3s var(--transition-smooth);
+}
+
+.mascot-speech.visible::before {
+  border-bottom-color: rgba(30, 33, 45, 0.9);
 }
 
 /* Responsive: mascot above grid on narrow screens */
