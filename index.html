@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-animation">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+</div>
+
+<div id="app">
+  <div class="screen-menu" id="menu">
+    <div class="metal-frame">
+      <span class="screw screw-tl"></span>
+      <span class="screw screw-tr"></span>
+      <span class="screw screw-bl"></span>
+      <span class="screw screw-br"></span>
+      <h1>SUDOKU</h1>
+      <p>Select difficulty</p>
+      <div class="difficulty-buttons">
+        <button onclick="startGame('easy')">Easy</button>
+        <button onclick="startGame('medium')">Medium</button>
+        <button onclick="startGame('hard')">Hard</button>
+      </div>
+      <div class="stats-section" id="stats-section"></div>
+    </div>
+  </div>
+
+  <div class="screen-game" id="game">
+    <div class="game-layout">
+      <div class="mascot-container" id="mascot-container">
+        <div class="panel-card mascot-card">
+        <div class="fortune-callout" id="fortune-callout">
+          <p class="fortune-text" id="fortune-text"></p>
+        </div>
+        <div class="mascot" id="mascot">
+          <svg viewBox="0 0 200 280" class="mascot-svg" xmlns="http://www.w3.org/2000/svg">
+            <!-- Shadow -->
+            <ellipse cx="100" cy="272" rx="35" ry="6" fill="rgba(0,0,0,0.3)" class="mascot-shadow"/>
+
+            <!-- Body -->
+            <g class="mascot-body-group">
+              <!-- Legs -->
+              <rect x="78" y="220" width="14" height="35" rx="7" fill="#3d5a80" class="leg-left"/>
+              <rect x="108" y="220" width="14" height="35" rx="7" fill="#3d5a80" class="leg-right"/>
+              <!-- Shoes -->
+              <ellipse cx="85" cy="258" rx="12" ry="7" fill="#2c2c2c"/>
+              <ellipse cx="115" cy="258" rx="12" ry="7" fill="#2c2c2c"/>
+
+              <!-- Torso -->
+              <path d="M70 150 C70 145, 75 130, 100 130 C125 130, 130 145, 130 150 L130 220 C130 225, 125 228, 100 228 C75 228, 70 225, 70 220 Z" fill="#f4a62a"/>
+              <!-- Shirt collar -->
+              <path d="M82 148 L100 162 L118 148" fill="none" stroke="#e8941f" stroke-width="3" stroke-linecap="round"/>
+              <!-- Belt -->
+              <rect x="72" y="200" width="56" height="8" rx="3" fill="#5c3d1e"/>
+              <rect x="94" y="198" width="12" height="12" rx="2" fill="#d4a83c"/>
+
+              <!-- Arms -->
+              <g class="arm-left">
+                <path d="M70 155 C60 160, 52 180, 55 195" stroke="#f4a62a" stroke-width="16" stroke-linecap="round" fill="none"/>
+                <circle cx="55" cy="197" r="8" fill="#ffdbb5"/>
+              </g>
+              <g class="arm-right">
+                <path d="M130 155 C140 160, 148 180, 145 195" stroke="#f4a62a" stroke-width="16" stroke-linecap="round" fill="none"/>
+                <circle cx="145" cy="197" r="8" fill="#ffdbb5"/>
+              </g>
+
+              <!-- Scarf/bandana -->
+              <path d="M80 140 C85 148, 95 152, 100 150 C105 152, 115 148, 120 140" fill="#e74c3c" stroke="#c0392b" stroke-width="1"/>
+              <path d="M95 150 L90 172 L100 168 L110 172 L105 150" fill="#e74c3c"/>
+            </g>
+
+            <!-- Head -->
+            <g class="mascot-head">
+              <!-- Head shape -->
+              <ellipse cx="100" cy="100" rx="42" ry="45" fill="#ffdbb5"/>
+              <!-- Ears -->
+              <ellipse cx="60" cy="105" rx="8" ry="10" fill="#ffc9a3"/>
+              <ellipse cx="140" cy="105" rx="8" ry="10" fill="#ffc9a3"/>
+
+              <!-- Hair -->
+              <path d="M62 85 C62 55, 80 42, 100 42 C120 42, 138 55, 138 85 C135 78, 125 72, 100 72 C75 72, 65 78, 62 85Z" fill="#2c1810"/>
+
+              <!-- Cap -->
+              <path d="M58 82 C58 58, 78 38, 100 38 C122 38, 142 58, 142 82 L138 82 C138 62, 122 44, 100 44 C78 44, 62 62, 62 82 Z" fill="#f4a62a"/>
+              <rect x="55" y="78" width="90" height="10" rx="5" fill="#e8941f"/>
+              <!-- Cap button -->
+              <circle cx="100" cy="38" r="5" fill="#e8941f"/>
+              <!-- Cap brim -->
+              <path d="M55 83 C55 83, 45 85, 48 90 C51 95, 65 92, 65 88" fill="#d4890e"/>
+
+              <!-- Eyes -->
+              <g class="mascot-eyes">
+                <g class="eye-left">
+                  <ellipse cx="85" cy="105" rx="11" ry="12" fill="#fff"/>
+                  <circle cx="85" cy="107" r="7" fill="#2c1810" class="pupil-left"/>
+                  <circle cx="83" cy="104" r="2.5" fill="#fff" class="eye-shine"/>
+                </g>
+                <g class="eye-right">
+                  <ellipse cx="115" cy="105" rx="11" ry="12" fill="#fff"/>
+                  <circle cx="115" cy="107" r="7" fill="#2c1810" class="pupil-right"/>
+                  <circle cx="113" cy="104" r="2.5" fill="#fff" class="eye-shine"/>
+                </g>
+                <!-- Eyelids for blink -->
+                <rect x="74" y="93" width="22" height="0" fill="#ffdbb5" class="eyelid-left" rx="2"/>
+                <rect x="104" y="93" width="22" height="0" fill="#ffdbb5" class="eyelid-right" rx="2"/>
+              </g>
+
+              <!-- Eyebrows -->
+              <path d="M76 92 Q85 87 94 92" stroke="#2c1810" stroke-width="2.5" fill="none" stroke-linecap="round" class="brow-left"/>
+              <path d="M106 92 Q115 87 124 92" stroke="#2c1810" stroke-width="2.5" fill="none" stroke-linecap="round" class="brow-right"/>
+
+              <!-- Nose -->
+              <ellipse cx="100" cy="118" rx="4" ry="3" fill="#f0b090"/>
+
+              <!-- Mouth -->
+              <path d="M90 128 Q100 135 110 128" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round" class="mouth"/>
+
+              <!-- Cheeks -->
+              <ellipse cx="72" cy="120" rx="8" ry="5" fill="rgba(255,130,130,0.3)" class="cheek-left"/>
+              <ellipse cx="128" cy="120" rx="8" ry="5" fill="rgba(255,130,130,0.3)" class="cheek-right"/>
+            </g>
+
+            <!-- Sparkles (hidden by default) -->
+            <g class="sparkles" opacity="0">
+              <polygon points="30,60 33,68 40,68 34,73 36,80 30,76 24,80 26,73 20,68 27,68" fill="#fbbf24"/>
+              <polygon points="165,50 167,56 173,56 169,59 170,65 165,62 160,65 161,59 157,56 163,56" fill="#fbbf24"/>
+              <polygon points="155,140 157,145 162,145 158,148 159,153 155,150 151,153 152,148 148,145 153,145" fill="#fbbf24"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mascot-speech" id="mascot-speech"></div>
+
+        <div class="mood-section">
+          <span class="mood-label">Mood</span>
+          <div class="mood-bar">
+            <div class="mood-fill" id="mood-fill"></div>
+          </div>
+        </div>
+
+        <div class="tip-section">
+          <span class="tip-label">Tip</span>
+          <p class="tip-text" id="tip-text"></p>
+        </div>
+
+        </div>
+
+        <div class="panel-card moves-card">
+          <span class="moves-label">Recent Moves</span>
+          <div class="moves-list" id="moves-list">
+            <div class="moves-empty">No moves yet</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <div class="game-title-bar">
+          <h2 class="game-title">SUDOKU</h2>
+          <span class="game-difficulty" id="game-difficulty"></span>
+        </div>
+        <div class="metal-frame">
+          <span class="screw screw-tl"></span>
+          <span class="screw screw-tr"></span>
+          <span class="screw screw-bl"></span>
+          <span class="screw screw-br"></span>
+          <div class="game-header">
+            <div class="left">
+              <span class="timer" id="timer">00:00</span>
+              <span class="errors">Errors: <span class="count" id="errors">0</span>/<span id="max-errors">3</span></span>
+              <span class="streak" id="streak">
+                <span class="streak-icon">&#x1F525;</span>
+                <span class="streak-count" id="streak-count">0</span>
+              </span>
+            </div>
+            <div class="right-header">
+              <span class="best-time" id="best-time"></span>
+              <button class="btn-back" onclick="backToMenu()">&#8592; Menu</button>
+            </div>
+          </div>
+          <div class="grid" id="grid"></div>
+          <div class="actions">
+            <button onclick="undo()">Undo</button>
+            <button onclick="getHint()">Hint</button>
+            <button onclick="backToMenu()">New Game</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="left-panel" id="left-panel">
+        <div class="panel-card progress-card">
+          <div class="progress-ring-container">
+            <svg class="progress-ring" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#22d3ee"/>
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring-bg" cx="50" cy="50" r="42"/>
+              <circle class="progress-ring-fill" id="progress-ring-fill" cx="50" cy="50" r="42"/>
+            </svg>
+            <div class="progress-text">
+              <span class="progress-percent" id="progress-percent">0</span>
+              <span class="progress-label">%</span>
+            </div>
+          </div>
+          <span class="panel-card-title">Progress</span>
+        </div>
+
+        <div class="panel-card minimap-card">
+          <div class="minimap-grid" id="minimap-grid"></div>
+          <div class="shortcuts">
+            <div class="shortcut-row"><kbd>&#8592;&#8593;&#8595;&#8594;</kbd><span>Move</span></div>
+            <div class="shortcut-row"><kbd>1-9</kbd><span>Place</span></div>
+            <div class="shortcut-row"><kbd>&#9003;</kbd><span>Erase</span></div>
+            <div class="shortcut-row"><kbd>Ctrl+Z</kbd><span>Undo</span></div>
+          </div>
+        </div>
+
+        <div class="panel-card stats-card">
+          <div class="session-stat">
+            <span class="session-stat-label">Streak</span>
+            <span class="session-stat-value" id="panel-streak">0 <small>(max 0)</small></span>
+          </div>
+          <div class="session-stat">
+            <span class="session-stat-label">Accuracy</span>
+            <span class="session-stat-value" id="panel-accuracy">100%</span>
+          </div>
+          <div class="session-stat">
+            <span class="session-stat-label">Avg/Move</span>
+            <span class="session-stat-value" id="panel-avg-time">--</span>
+          </div>
+          <div class="session-stat">
+            <span class="session-stat-label">Best Time</span>
+            <span class="session-stat-value" id="panel-best-time">--:--</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<canvas id="particles" class="particles-canvas"></canvas>
+
+<div class="overlay" id="overlay">
+  <h2 id="overlay-title"></h2>
+  <p class="sub" id="overlay-sub"></p>
+  <button onclick="backToMenu()">Play Again</button>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
